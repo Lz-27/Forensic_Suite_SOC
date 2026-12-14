@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<events>
+  <event id="1">
+    <timestamp>2026-01-01T10:00:00Z</timestamp>
+    <host>web01</host>
+    <message>uno</message>
+  </event>
+  <event id="2">
+    <timestamp>2026-01-01T10:00:01Z</timestamp>
+    <host>db01</host>
+    <message>dos</message>
+  </event>
+</events>

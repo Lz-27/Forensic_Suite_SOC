@@ -1,0 +1,2 @@
+{"@timestamp":"2026-01-01T10:00:00Z","host":"web01","user":{"name":"root"},"src_ip":"10.0.0.5","dst_port":"22","level":"WARNING","message":"login"}
+{"timestamp":"2026-01-01T10:00:01Z","host":"db01","msg":"backup","result":"failed","severity":9}
