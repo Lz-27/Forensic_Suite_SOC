@@ -55,6 +55,7 @@ _USER_KEYS: Final[tuple[str, ...]] = (
     "account_name",
     "TargetUserName",
     "SubjectUserName",
+    "cs-username",
 )
 _SRC_IP_KEYS: Final[tuple[str, ...]] = (
     "src_ip",
@@ -65,6 +66,7 @@ _SRC_IP_KEYS: Final[tuple[str, ...]] = (
     "ip_src",
     "IpAddress",
     "SourceIp",
+    "c-ip",
 )
 _DST_IP_KEYS: Final[tuple[str, ...]] = (
     "dst_ip",
