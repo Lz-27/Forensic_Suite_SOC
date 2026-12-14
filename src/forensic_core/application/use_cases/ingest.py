@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from forensic_core.domain.event import Event
 from forensic_core.domain.result import Result
 from forensic_core.ingestion.normalizer import EventNormalizer
+from forensic_core.ingestion.pipeline import IngestionPipeline
 from forensic_core.ports.parsing import ParseContext, RawEvent
 from forensic_core.storage.repositories.event_repository import EventRepository
 
@@ -66,4 +68,27 @@ class IngestEventsUseCase:
             stored=stored,
             rejected=received - stored,
             errors=tuple(errors),
+        )
+
+    def execute_paths(
+        self,
+        sources: Iterable[str | Path],
+        ctx: ParseContext,
+        *,
+        pipeline: IngestionPipeline | None = None,
+        skip_if_batch_populated: bool = True,
+    ) -> IngestStats:
+        """Detecta formatos, expande comprimidos e ingiere los eventos hallados.
+
+        Los archivos que no se pueden procesar quedan en la cuarentena del
+        ``pipeline`` (si se configuró) sin abortar el resto del lote. Para
+        obtener el informe completo use ``IngestionPipeline.run``.
+        """
+
+        active = pipeline or IngestionPipeline()
+        raw_events = (raw for _, raw in active.iter_events(sources, ctx))
+        return self.execute(
+            raw_events,
+            ctx,
+            skip_if_batch_populated=skip_if_batch_populated,
         )
