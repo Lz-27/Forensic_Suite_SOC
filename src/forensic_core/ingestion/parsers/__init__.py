@@ -1,5 +1,9 @@
 """Parsers de ingesta (F3): texto, estructurados, syslog, red y artefactos."""
 
+from forensic_core.ingestion.parsers.artifacts import (
+    BashHistoryParser,
+    PowerShellHistoryParser,
+)
 from forensic_core.ingestion.parsers.cef import CefParser, LeefParser
 from forensic_core.ingestion.parsers.csv import CsvParser
 from forensic_core.ingestion.parsers.evtx import EvtxParser
@@ -13,6 +17,7 @@ from forensic_core.ingestion.parsers.xml import XmlParser
 
 __all__ = [
     "ApacheAccessParser",
+    "BashHistoryParser",
     "CefParser",
     "CsvParser",
     "EvtxParser",
@@ -23,6 +28,7 @@ __all__ = [
     "PcapParser",
     "PfSenseFilterlogParser",
     "PlaintextParser",
+    "PowerShellHistoryParser",
     "SyslogParser",
     "XmlParser",
     "extract_timestamp_prefix",
