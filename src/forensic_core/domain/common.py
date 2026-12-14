@@ -49,6 +49,7 @@ class SourceType(StrEnum):
     EVTX = "evtx"
     JSON = "json"
     CSV = "csv"
+    XML = "xml"
     APACHE = "apache"
     NGINX = "nginx"
     IIS = "iis"
