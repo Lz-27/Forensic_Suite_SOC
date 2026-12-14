@@ -67,7 +67,7 @@ def test_security_event_mapping() -> None:
     event = event_from_evtx_xml(SECURITY_XML)
 
     assert event.parser == "evtx"
-    assert event.source_type == "windows_event"
+    assert event.source_type == "evtx"
     assert event.ts_raw == "2026-01-01T10:00:00.1234567Z"
     assert event.host == "dc01.corp.local"
     assert event.user_name == "admin"

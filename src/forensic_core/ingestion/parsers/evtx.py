@@ -76,7 +76,7 @@ class EvtxParser:
     def __init__(
         self,
         *,
-        source_type: str = "windows_event",
+        source_type: str = "evtx",
         max_records: int = _DEFAULT_MAX_RECORDS,
         max_bytes: int = _DEFAULT_MAX_BYTES,
     ) -> None:
@@ -151,7 +151,7 @@ class EvtxParser:
         return path, cleanup
 
 
-def event_from_evtx_xml(xml: str, *, source_type: str = "windows_event") -> RawEvent:
+def event_from_evtx_xml(xml: str, *, source_type: str = "evtx") -> RawEvent:
     """Convierte un registro EVTX renderizado a XML en ``RawEvent``."""
 
     try:
