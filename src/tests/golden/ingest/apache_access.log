@@ -1,0 +1,2 @@
+10.0.0.5 - frank [10/Oct/2025:13:55:36 -0700] "GET /admin HTTP/1.1" 404 2326 "-" "Mozilla/5.0 (X11; Linux x86_64)"
+10.0.0.6 - - [10/Oct/2025:13:56:00 -0700] "POST /login HTTP/1.1" 200 512 "https://example.com/" "curl/8.0"
