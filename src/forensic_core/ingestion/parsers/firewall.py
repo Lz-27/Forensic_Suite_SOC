@@ -54,12 +54,8 @@ _PFSENSE_HEADERS: Final[tuple[str, ...]] = (
     "src_port",
     "dst_port",
 )
-_PFSENSE_ACTIONS: Final[dict[str, str]] = {
-    "pass": "success",
-    "block": "failure",
-    "reject": "failure",
-    "match": "success",
-}
+_PFSENSE_ACTIONS: Final[tuple[str, ...]] = ("pass", "block", "reject", "match")
+_PFSENSE_ALLOWED: Final[tuple[str, ...]] = ("pass", "match")
 _PFSENSE_ACTION_INDEX = 4
 
 
@@ -208,7 +204,7 @@ class PfSenseFilterlogParser:
             dst_port=_to_port(data.get("dst_port")),
             protocol=_NETFILTER_PROTOCOLS.get(protocol.upper()) if protocol else None,
             action=action_value,
-            outcome=_PFSENSE_ACTIONS[action_value],
+            outcome=_pfsense_outcome(action_value),
             severity="medium" if action_value in {"block", "reject"} else "info",
             fields={**data, "line_no": line_number},
         )
@@ -227,6 +223,14 @@ def _netfilter_message(values: dict[str, str]) -> str:
     source = f"{src}:{spt}" if spt else src
     destination = f"{dst}:{dpt}" if dpt else dst
     return f"{protocol} {source} -> {destination}"
+
+
+def _pfsense_outcome(action: str) -> str | None:
+    if action in _PFSENSE_ALLOWED:
+        return "success"
+    if action in {"block", "reject"}:
+        return "failure"
+    return None
 
 
 def _to_port(value: str | None) -> int | None:

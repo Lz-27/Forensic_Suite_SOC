@@ -168,7 +168,8 @@ class SyslogParser:
 
     def _parse_rfc5424(self, text: str, line_number: int) -> RawEvent:
         head = _RFC5424_HEAD.match(text)
-        assert head is not None
+        if head is None:  # pragma: no cover - el llamador ya valid? el patr?n
+            raise ValueError("Cabecera RFC 5424 inv?lida.")
         pri = _validate_pri(head.group("pri"))
         rest = text[head.end() :]
         structured, message = _split_structured_data(rest)
