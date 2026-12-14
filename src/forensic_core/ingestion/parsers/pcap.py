@@ -66,7 +66,7 @@ class PcapParser:
     def __init__(
         self,
         *,
-        source_type: str = "network",
+        source_type: str = "pcap",
         max_packets: int = _DEFAULT_MAX_PACKETS,
     ) -> None:
         if max_packets < 1:

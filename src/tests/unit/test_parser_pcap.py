@@ -85,7 +85,7 @@ def test_tcp_packet_fields() -> None:
     assert len(events) == 1
     event = events[0]
     assert event.parser == "pcap"
-    assert event.source_type == "network"
+    assert event.source_type == "pcap"
     assert event.src_ip == "10.0.0.5"
     assert event.dst_ip == "10.0.0.9"
     assert event.src_port == 51234
