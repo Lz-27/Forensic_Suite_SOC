@@ -13,6 +13,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import BinaryIO, Final
 
+from forensic_core.ingestion.parsers._fields import infer_outcome, infer_severity
 from forensic_core.ingestion.parsers._textio import (
     DEFAULT_MAX_LINE_BYTES,
     DEFAULT_MAX_LINES,
@@ -33,20 +34,6 @@ _TIMESTAMP_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
     re.compile(r"^\s*(?P<ts>[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})\s+"),
     re.compile(r"^\s*(?P<ts>\d{2}[/-]\d{2}[/-]\d{4}[ T]\d{2}:\d{2}:\d{2})\s*"),
     re.compile(r"^\s*(?P<ts>\d{4}/\d{2}/\d{2}\s+\d{2}:\d{2}:\d{2})\s*"),
-)
-
-_FAILURE_RE: Final[re.Pattern[str]] = re.compile(
-    r"\b(failed|failure|denied|invalid|error|refused|rejected)\b"
-)
-_SUCCESS_RE: Final[re.Pattern[str]] = re.compile(
-    r"\b(accepted|success|succeeded|allowed|granted|ok)\b"
-)
-_SEVERITY_HINTS: Final[tuple[tuple[re.Pattern[str], str], ...]] = (
-    (re.compile(r"\b(emerg|panic|critical|alert)\b"), "critical"),
-    (re.compile(r"\b(error|failed|denied|refused)\b"), "high"),
-    (re.compile(r"\bwarn(?:ing)?\b"), "medium"),
-    (re.compile(r"\bnotice\b"), "low"),
-    (re.compile(r"\b(info|debug|trace)\b"), "info"),
 )
 
 
@@ -162,22 +149,7 @@ class PlaintextParser:
             raw=raw,
             source_type=self.source_type,
             ts_raw=ts_raw,
-            outcome=_infer_outcome(folded),
-            severity=_infer_severity(folded),
+            outcome=infer_outcome(folded),
+            severity=infer_severity(folded),
             fields=fields,
         )
-
-
-def _infer_outcome(text: str) -> str | None:
-    if _FAILURE_RE.search(text):
-        return "failure"
-    if _SUCCESS_RE.search(text):
-        return "success"
-    return None
-
-
-def _infer_severity(text: str) -> str | None:
-    for pattern, severity in _SEVERITY_HINTS:
-        if pattern.search(text):
-            return severity
-    return None

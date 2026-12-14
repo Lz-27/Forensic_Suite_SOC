@@ -8,6 +8,7 @@ rutas con puntos y delega la validación final al normalizador de F2.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping
 from typing import Any, Final
 
@@ -15,6 +16,8 @@ from forensic_core.ports.parsing import RawEvent
 
 __all__ = [
     "event_from_mapping",
+    "infer_outcome",
+    "infer_severity",
     "normalize_outcome",
     "normalize_severity",
     "pick",
@@ -94,6 +97,20 @@ _SEVERITY_KEYS: Final[tuple[str, ...]] = (
     "priority",
     "risk",
     "SeverityText",
+)
+
+_FAILURE_RE: Final[re.Pattern[str]] = re.compile(
+    r"\b(failed|failure|denied|invalid|error|refused|rejected)\b"
+)
+_SUCCESS_RE: Final[re.Pattern[str]] = re.compile(
+    r"\b(accepted|success|succeeded|allowed|granted|ok)\b"
+)
+_SEVERITY_HINTS: Final[tuple[tuple[re.Pattern[str], str], ...]] = (
+    (re.compile(r"\b(emerg|panic|critical|alert)\b"), "critical"),
+    (re.compile(r"\b(error|failed|denied|refused)\b"), "high"),
+    (re.compile(r"\bwarn(?:ing)?\b"), "medium"),
+    (re.compile(r"\bnotice\b"), "low"),
+    (re.compile(r"\b(info|debug|trace)\b"), "info"),
 )
 
 _SEVERITY_ALIASES: Final[dict[str, str]] = {
@@ -238,3 +255,24 @@ def _as_text(value: Any) -> str | None:
     if isinstance(value, Mapping | list | tuple):
         return json.dumps(value, ensure_ascii=False, default=str)
     return str(value)
+
+
+def infer_outcome(text: str) -> str | None:
+    """Infiere el resultado a partir de palabras clave del mensaje."""
+
+    folded = text.casefold()
+    if _FAILURE_RE.search(folded):
+        return "failure"
+    if _SUCCESS_RE.search(folded):
+        return "success"
+    return None
+
+
+def infer_severity(text: str) -> str | None:
+    """Infiere una severidad conservadora a partir de palabras clave."""
+
+    folded = text.casefold()
+    for pattern, severity in _SEVERITY_HINTS:
+        if pattern.search(folded):
+            return severity
+    return None
