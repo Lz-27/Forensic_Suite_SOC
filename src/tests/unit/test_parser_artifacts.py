@@ -33,7 +33,7 @@ def test_powershell_lines_become_events() -> None:
 
     assert len(events) == 2
     assert events[0].parser == "powershell_history"
-    assert events[0].source_type == "artifact"
+    assert events[0].source_type == "os_artifact"
     assert events[0].message == "Get-Process"
     assert events[0].fields["shell"] == "powershell"
     assert events[1].message.startswith("Get-Service")

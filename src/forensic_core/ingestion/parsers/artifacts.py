@@ -52,7 +52,7 @@ class PowerShellHistoryParser:
     def __init__(
         self,
         *,
-        source_type: str = "artifact",
+        source_type: str = "os_artifact",
         max_line_bytes: int = DEFAULT_MAX_LINE_BYTES,
         max_lines: int = DEFAULT_MAX_LINES,
     ) -> None:
@@ -123,7 +123,7 @@ class BashHistoryParser:
     def __init__(
         self,
         *,
-        source_type: str = "artifact",
+        source_type: str = "os_artifact",
         max_line_bytes: int = DEFAULT_MAX_LINE_BYTES,
         max_lines: int = DEFAULT_MAX_LINES,
     ) -> None:
