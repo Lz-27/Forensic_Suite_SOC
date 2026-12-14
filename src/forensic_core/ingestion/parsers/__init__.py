@@ -2,6 +2,7 @@
 
 from forensic_core.ingestion.parsers.cef import CefParser, LeefParser
 from forensic_core.ingestion.parsers.csv import CsvParser
+from forensic_core.ingestion.parsers.evtx import EvtxParser
 from forensic_core.ingestion.parsers.firewall import NetfilterParser, PfSenseFilterlogParser
 from forensic_core.ingestion.parsers.json import JsonParser
 from forensic_core.ingestion.parsers.plaintext import PlaintextParser, extract_timestamp_prefix
@@ -13,6 +14,7 @@ __all__ = [
     "ApacheAccessParser",
     "CefParser",
     "CsvParser",
+    "EvtxParser",
     "IisW3cParser",
     "JsonParser",
     "LeefParser",
