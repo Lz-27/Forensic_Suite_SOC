@@ -48,7 +48,7 @@ class ApacheAccessParser:
     def __init__(
         self,
         *,
-        source_type: str = "web",
+        source_type: str = "apache",
         max_line_bytes: int = DEFAULT_MAX_LINE_BYTES,
         max_lines: int = DEFAULT_MAX_LINES,
     ) -> None:
@@ -131,7 +131,7 @@ class IisW3cParser:
     def __init__(
         self,
         *,
-        source_type: str = "web",
+        source_type: str = "iis",
         max_line_bytes: int = DEFAULT_MAX_LINE_BYTES,
         max_lines: int = DEFAULT_MAX_LINES,
     ) -> None:

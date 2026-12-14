@@ -104,7 +104,7 @@ def test_apache_combined_log_mapping() -> None:
     event = _events(ApacheAccessParser(), APACHE_LINE)[0]
 
     assert event.parser == "apache"
-    assert event.source_type == "web"
+    assert event.source_type == "apache"
     assert event.src_ip == "10.0.0.5"
     assert event.user_name == "frank"
     assert event.ts_raw == "10/Oct/2025:13:55:36 -0700"
