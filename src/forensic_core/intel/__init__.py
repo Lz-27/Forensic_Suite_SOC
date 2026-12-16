@@ -1,5 +1,6 @@
 """Threat Intelligence, GeoIP, extracción y scoring (F4)."""
 
+from forensic_core.intel.defang import defang, refang
 from forensic_core.intel.extractors import (
     DEFAULT_PSL_PATH,
     ExtractedIndicator,
@@ -28,8 +29,10 @@ __all__ = [
     "OfflineIntel",
     "PublicSuffixList",
     "classify_ip",
+    "defang",
     "extract_iocs",
     "is_private_ip",
     "load_cloud_networks",
     "load_tor_exit_nodes",
+    "refang",
 ]
