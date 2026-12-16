@@ -128,6 +128,7 @@ IOC_INSERT_COLUMNS = (
     "confidence",
     "classification",
     "sources_json",
+    "score_breakdown_json",
 )
 IOC_COLUMNS = ("id", *IOC_INSERT_COLUMNS)
 
@@ -287,10 +288,12 @@ def ioc_to_params(ioc: IoC) -> tuple[Any, ...]:
         ioc.confidence,
         ioc.classification,
         _dumps(ioc.sources),
+        _dumps(ioc.score_breakdown),
     )
 
 
 def row_to_ioc(row: RowLike) -> IoC:
     data = dict(row)
     data["sources"] = _loads(data.pop("sources_json", None), [])
+    data["score_breakdown"] = _loads(data.pop("score_breakdown_json", None), {})
     return IoC.model_validate(data)

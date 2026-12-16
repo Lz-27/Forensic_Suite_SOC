@@ -56,3 +56,5 @@ class EnrichIoCsUseCase:
         existing.sources = list(dict.fromkeys([*existing.sources, *incoming.sources]))
         if incoming.classification and not existing.classification:
             existing.classification = incoming.classification
+        if incoming.score_breakdown:
+            existing.score_breakdown = dict(incoming.score_breakdown)
