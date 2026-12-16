@@ -9,6 +9,13 @@ from forensic_core.intel.extractors import (
     PublicSuffixList,
     extract_iocs,
 )
+from forensic_core.intel.geoip import (
+    GeoIpCache,
+    GeoIpDatabase,
+    GeoIpRecord,
+    GeoIpResolver,
+    open_geoip_database,
+)
 from forensic_core.intel.ip_classifier import (
     IPClass,
     IPClassification,
@@ -37,11 +44,15 @@ from forensic_core.intel.scoring import (
 )
 
 __all__ = [
+    "DEFAULT_PSL_PATH",
     "ComponentContribution",
     "ComponentSpec",
-    "DEFAULT_PSL_PATH",
     "ExtractedIndicator",
     "ExtractionOptions",
+    "GeoIpCache",
+    "GeoIpDatabase",
+    "GeoIpRecord",
+    "GeoIpResolver",
     "IPClass",
     "IPClassification",
     "IocExtractor",
@@ -54,8 +65,8 @@ __all__ = [
     "SignalContribution",
     "SignalSpec",
     "classify_ip",
-    "default_scoring_config",
     "defang",
+    "default_scoring_config",
     "extract_iocs",
     "is_private_ip",
     "load_cloud_networks",
@@ -63,6 +74,7 @@ __all__ = [
     "load_tor_exit_nodes",
     "normalize_iocs",
     "normalize_value",
+    "open_geoip_database",
     "refang",
     "unique_key",
 ]
