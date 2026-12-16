@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from enum import StrEnum
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -48,6 +49,7 @@ class IoC(BaseModel):
     confidence: float = Field(default=0.0, ge=0.0, le=1.0)
     classification: str | None = None
     sources: list[str] = Field(default_factory=list)
+    score_breakdown: dict[str, Any] = Field(default_factory=dict)
 
     @field_validator("first_seen", "last_seen")
     @classmethod
