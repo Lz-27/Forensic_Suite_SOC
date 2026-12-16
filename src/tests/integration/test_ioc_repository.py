@@ -114,3 +114,25 @@ def test_delete_and_pagination_guard(core_database: Database) -> None:
         assert repo.get(stored.id or 0) is None
         with pytest.raises(ValueError):
             repo.list(case_id=case_id, limit=0)
+
+
+def test_score_breakdown_survives_upsert(core_database: Database) -> None:
+    case_id = _seed_case(core_database)
+    breakdown = {"score": 71, "confidence": 1.0, "components": [{"name": "reputation"}]}
+    ioc = _ioc(case_id, risk=71)
+    ioc.score_breakdown = breakdown
+
+    with core_database.transaction() as conn:
+        repo = IoCRepository(conn)
+        stored = repo.upsert(ioc)
+        updated = _ioc(case_id, risk=90)
+        updated.score_breakdown = {"score": 90}
+        repo.upsert(updated)
+
+    with core_database.transaction() as conn:
+        loaded = IoCRepository(conn).get_by_value(case_id, IoCType.IPV4, "10.0.0.5")
+
+    assert stored.score_breakdown == breakdown
+    assert loaded is not None
+    assert loaded.risk_score == 90
+    assert loaded.score_breakdown == {"score": 90}
