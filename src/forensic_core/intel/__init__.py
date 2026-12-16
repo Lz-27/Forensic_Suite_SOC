@@ -18,6 +18,12 @@ from forensic_core.intel.ip_classifier import (
     load_cloud_networks,
     load_tor_exit_nodes,
 )
+from forensic_core.intel.normalizer import (
+    IocNormalizer,
+    normalize_iocs,
+    normalize_value,
+    unique_key,
+)
 
 __all__ = [
     "DEFAULT_PSL_PATH",
@@ -26,6 +32,7 @@ __all__ = [
     "IPClass",
     "IPClassification",
     "IocExtractor",
+    "IocNormalizer",
     "OfflineIntel",
     "PublicSuffixList",
     "classify_ip",
@@ -34,5 +41,8 @@ __all__ = [
     "is_private_ip",
     "load_cloud_networks",
     "load_tor_exit_nodes",
+    "normalize_iocs",
+    "normalize_value",
     "refang",
+    "unique_key",
 ]
