@@ -14,7 +14,7 @@ from pathlib import Path
 
 __all__ = ["DEFAULT_PSL_PATH", "PublicSuffixList"]
 
-DEFAULT_PSL_PATH = Path(__file__).with_name("data") / "public_suffixes.txt"
+DEFAULT_PSL_PATH = Path(__file__).with_name("resources") / "public_suffixes.txt"
 
 
 class PublicSuffixList:

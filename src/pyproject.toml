@@ -81,7 +81,7 @@ include = ["forensic_core*", "app*", "forensic_api*", "tools*"]
 exclude = ["tests*", "migrations*", "packaging*", "build*", "dist*"]
 
 [tool.setuptools.package-data]
-forensic_core = ["py.typed", "config/profiles/*.env", "domain/schemas/*.json", "storage/migrations/sql/*.sql", "intel/extractors/data/*.txt"]
+forensic_core = ["py.typed", "config/profiles/*.env", "domain/schemas/*.json", "storage/migrations/sql/*.sql", "intel/extractors/resources/*.txt"]
 app = ["ui/themes/*.qss", "assets/**/*"]
 
 [tool.pytest.ini_options]
