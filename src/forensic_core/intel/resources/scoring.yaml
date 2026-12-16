@@ -1,0 +1,56 @@
+# Modelo de scoring explicable (F4-08).
+# Cada componente aporta ``weight`` al total; cada señal aporta su ``weight``
+# dentro del componente. ``max`` normaliza valores numéricos a 0..1 y ``values``
+# mapea categorías. La ausencia de una señal resta confianza, no bloquea.
+version: 1
+scale: 100
+components:
+  - name: reputation
+    weight: 0.40
+    inputs:
+      - name: vt_positives
+        weight: 0.45
+        max: 10
+      - name: abuse_confidence
+        weight: 0.35
+        max: 100
+      - name: greynoise_classification
+        weight: 0.20
+        values:
+          malicious: 1.0
+          suspicious: 0.8
+          unknown: 0.3
+          benign: 0.0
+  - name: frequency
+    weight: 0.20
+    inputs:
+      - name: event_count
+        weight: 1.0
+        max: 50
+  - name: severity
+    weight: 0.25
+    inputs:
+      - name: max_alert_severity
+        weight: 1.0
+        values:
+          critical: 1.0
+          high: 0.75
+          medium: 0.5
+          low: 0.25
+          info: 0.0
+  - name: context
+    weight: 0.15
+    inputs:
+      - name: is_tor
+        weight: 0.4
+        values:
+          "true": 1.0
+          "false": 0.0
+      - name: is_cloud
+        weight: 0.2
+        values:
+          "true": 0.5
+          "false": 0.0
+      - name: asn_reputation
+        weight: 0.4
+        max: 1.0
