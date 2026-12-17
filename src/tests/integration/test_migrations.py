@@ -60,7 +60,9 @@ def test_fresh_database_applies_baseline(tmp_path: Path, migrations_dir: Path) -
     runner = _runner(db, migrations_dir)
     report = runner.migrate()
 
-    assert [item.version for item in report.applied] == [1, 2, 3, 4, 5]
+    expected = [migration.version for migration in runner.discover()]
+    assert [item.version for item in report.applied] == expected
+    assert expected == [1, 2, 3, 4, 5, 6]
     assert report.integrity_ok is True
     assert report.backup_path is None
     assert report.pending_before[0].version == 1
@@ -124,7 +126,8 @@ def test_dry_run_does_not_touch_source(tmp_path: Path, migrations_dir: Path) -> 
     after = hashlib.sha256(db.read_bytes()).hexdigest()
     assert before == after
     assert report.dry_run is True
-    assert [item.version for item in report.applied] == [1, 2, 3, 4, 5]
+    expected = [migration.version for migration in _runner(db, migrations_dir).discover()]
+    assert [item.version for item in report.applied] == expected
     assert "schema_migrations" not in _tables(db)
 
 
@@ -144,7 +147,7 @@ def test_checksum_drift_is_detected(tmp_path: Path, migrations_dir: Path) -> Non
 
 
 def test_missing_applied_migration_is_detected(tmp_path: Path, migrations_dir: Path) -> None:
-    (migrations_dir / "0006_marker.sql").write_text(
+    (migrations_dir / "0007_marker.sql").write_text(
         "CREATE TABLE marker (id INTEGER PRIMARY KEY);\n", encoding="utf-8"
     )
     db = tmp_path / "missing.db"
