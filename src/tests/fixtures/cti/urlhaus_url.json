@@ -1,0 +1,12 @@
+{
+  "query_status": "ok",
+  "id": "123456",
+  "urlhaus_reference": "https://urlhaus.abuse.ch/url/123456/",
+  "url": "http://evil.example.com/payload.bin",
+  "url_status": "online",
+  "host": "evil.example.com",
+  "date_added": "2026-01-10 09:15:00",
+  "threat": "malware_download",
+  "blacklists": {"spamhaus_dbl": "not listed", "surbl": "listed"},
+  "tags": ["emotet", "exe"]
+}

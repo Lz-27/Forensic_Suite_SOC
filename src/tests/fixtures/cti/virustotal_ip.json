@@ -1,0 +1,19 @@
+{
+  "data": {
+    "id": "8.8.8.8",
+    "type": "ip_address",
+    "attributes": {
+      "country": "US",
+      "asn": 15169,
+      "as_owner": "GOOGLE",
+      "last_analysis_stats": {
+        "harmless": 60,
+        "malicious": 6,
+        "suspicious": 2,
+        "undetected": 12,
+        "timeout": 0
+      },
+      "reputation": -42
+    }
+  }
+}

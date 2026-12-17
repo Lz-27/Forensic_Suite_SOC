@@ -1,0 +1,17 @@
+{
+  "data": {
+    "ipAddress": "8.8.8.8",
+    "isPublic": true,
+    "ipVersion": 4,
+    "isWhitelisted": false,
+    "abuseConfidenceScore": 100,
+    "countryCode": "US",
+    "usageType": "Data Center/Web Hosting/Transit",
+    "isp": "Google LLC",
+    "domain": "google.com",
+    "totalReports": 83,
+    "numDistinctUsers": 12,
+    "lastReportedAt": "2026-01-10T08:11:00+00:00",
+    "isTor": false
+  }
+}
