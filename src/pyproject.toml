@@ -44,7 +44,7 @@ ingest = [
     "python-dateutil",
     "tldextract",
 ]
-intel = ["geoip2", "httpx", "tenacity", "dnspython"]
+intel = ["geoip2", "httpx", "tenacity", "dnspython", "pyyaml"]
 detection = ["pysigma", "yara-python", "scikit-learn", "numpy", "scipy"]
 network = ["scapy", "dpkt"]
 report = ["jinja2", "weasyprint", "reportlab", "pyhanko", "stix2", "pymisp"]
@@ -81,7 +81,7 @@ include = ["forensic_core*", "app*", "forensic_api*", "tools*"]
 exclude = ["tests*", "migrations*", "packaging*", "build*", "dist*"]
 
 [tool.setuptools.package-data]
-forensic_core = ["py.typed", "config/profiles/*.env", "domain/schemas/*.json", "storage/migrations/sql/*.sql"]
+forensic_core = ["py.typed", "config/profiles/*.env", "domain/schemas/*.json", "storage/migrations/sql/*.sql", "intel/extractors/resources/*.txt", "intel/resources/*.yaml"]
 app = ["ui/themes/*.qss", "assets/**/*"]
 
 [tool.pytest.ini_options]

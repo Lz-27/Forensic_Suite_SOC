@@ -1,0 +1,11 @@
+{
+  "ip_str": "203.0.113.9",
+  "os": "Linux",
+  "ports": [22, 80, 443],
+  "org": "Example Hosting",
+  "tags": ["vpn", "cloud"],
+  "vulns": {
+    "CVE-2024-0001": {"cvss": 9.8, "summary": "RCE crítica"},
+    "CVE-2024-0002": {"cvss": 7.5, "summary": "Divulgación de información"}
+  }
+}

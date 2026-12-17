@@ -32,6 +32,7 @@ from app.ui.themes import tokens
 from app.ui.themes.theme_manager import THEME_ICONS, THEME_LABELS, ThemeManager
 from app.ui.themes.tokens import body, display, micro, mono
 from app.ui.views.dashboard_view import DashboardView
+from app.ui.views.intel_view import IntelView
 from app.ui.views.module_views import (
     AboutView,
     AlertsView,
@@ -53,9 +54,10 @@ class MainWindow(QMainWindow):
     PAGE_SCANNER = 1
     PAGE_INVENTORY = 2
     PAGE_IOC = 3
-    PAGE_ALERTS = 4
-    PAGE_INTEGRITY = 5
-    PAGE_ABOUT = 6
+    PAGE_INTEL = 4
+    PAGE_ALERTS = 5
+    PAGE_INTEGRITY = 6
+    PAGE_ABOUT = 7
 
     SIDEBAR_WIDE = 250
     SIDEBAR_NARROW = 76
@@ -220,6 +222,7 @@ class MainWindow(QMainWindow):
                 [
                     ("folder", "Inventario", self.PAGE_INVENTORY),
                     ("target", "IoCs", self.PAGE_IOC),
+                    ("hash", "Threat Intel", self.PAGE_INTEL),
                     ("shield", "Integridad", self.PAGE_INTEGRITY),
                 ],
             ),
@@ -320,6 +323,9 @@ class MainWindow(QMainWindow):
         self._ioc = IoCView()
         self._stack.addWidget(self._ioc)
 
+        self._intel = IntelView()
+        self._stack.addWidget(self._intel)
+
         self._alerts = AlertsView()
         self._stack.addWidget(self._alerts)
 
@@ -417,7 +423,13 @@ class MainWindow(QMainWindow):
         self._nav_to(current)
         # Los datos de tabla guardan colores por celda: recargarlos si hay lote.
         if self._current_batch_id:
-            for view in (self._inventory, self._ioc, self._alerts, self._integrity):
+            for view in (
+                self._inventory,
+                self._ioc,
+                self._intel,
+                self._alerts,
+                self._integrity,
+            ):
                 view.load_batch(self._current_batch_id)
 
     # ── Eventos ──────────────────────────────────────────────────────────────
@@ -433,6 +445,7 @@ class MainWindow(QMainWindow):
         self._dashboard.update_data(batch_id)
         self._inventory.load_batch(batch_id)
         self._ioc.load_batch(batch_id)
+        self._intel.load_batch(batch_id)
         self._alerts.load_batch(batch_id)
         self._integrity.load_batch(batch_id)
         self._status.showMessage(f"Lote #{batch_id} cargado. Todos los módulos actualizados.", 8000)

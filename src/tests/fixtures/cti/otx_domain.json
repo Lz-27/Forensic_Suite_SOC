@@ -1,0 +1,12 @@
+{
+  "indicator": "evil.example.com",
+  "type": "domain",
+  "pulse_info": {
+    "count": 6,
+    "pulses": [
+      {"name": "Phishing campaign"},
+      {"name": "Malware C2"}
+    ]
+  },
+  "whois": "Whois not found."
+}

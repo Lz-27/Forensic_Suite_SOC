@@ -29,7 +29,8 @@ _UPSERT_SQL = (
     "risk_score = excluded.risk_score, "
     "confidence = excluded.confidence, "
     "classification = excluded.classification, "
-    "sources_json = excluded.sources_json"
+    "sources_json = excluded.sources_json, "
+    "score_breakdown_json = excluded.score_breakdown_json"
 )
 _SELECT_SQL = "SELECT * FROM iocs WHERE id = ?"
 _SELECT_BY_VALUE_SQL = """
